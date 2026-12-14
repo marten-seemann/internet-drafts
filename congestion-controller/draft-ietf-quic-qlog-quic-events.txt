@@ -5,12 +5,12 @@
 QUIC                                                             R. Marx
 Internet-Draft                                                    Akamai
 Intended status: Standards Track                            L. Niccolini
-Expires: 9 June 2027                                                Meta
+Expires: 17 June 2027                                               Meta
                                                               M. Seemann
                                                                         
                                                           L. Pardue, Ed.
                                                                    Apple
-                                                         6 December 2026
+                                                        14 December 2026
 
 
                     QUIC event definitions for qlog
@@ -46,7 +46,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 9 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -157,7 +157,9 @@ Table of Contents
    9.  Handling Packet Coalescing
    10. Security and Privacy Considerations
    11. IANA Considerations
-   12. Normative References
+   12. References
+     12.1.  Normative References
+     12.2.  Informative References
    Acknowledgements
    Change Log
      Since draft-ietf-qlog-quic-events-13:
@@ -1769,14 +1771,33 @@ Table of Contents
    The congestion_controller field contains the name of the congestion
    control algorithm, for example "newreno" for the algorithm in
    Section 7 of [QUIC-RECOVERY].  This document does not define values
-   for this field.
+   for this field.  Stacks can implement the same algorithm differently,
+   so the same name in traces from two stacks does not mean that they
+   behave the same.
+
+   The congestion control fields of this event apply to any congestion
+   controller that has a parameter with the same meaning.  For example,
+   loss_reduction_factor can hold the multiplicative decrease factor of
+   CUBIC ([CUBIC]).
 
    Parameters that this document does not define, such as those of other
    loss detection and recovery algorithms, can be added through $$quic-
    recoveryparametersset-extension.  Parameters of the congestion
    controller that have no field of their own can be logged in
-   congestion_controller_parameters.  Tools can display them together
-   with congestion_controller without knowing what they mean.
+   congestion_controller_parameters.  A parameter that has a field of
+   its own is not repeated there.
+
+   The meaning of each entry in congestion_controller_parameters depends
+   on the congestion controller and the implementation.  Tools can
+   display the entries together with congestion_controller without
+   knowing what they mean.  However, tools cannot assume that entries
+   with the same name in traces from different implementations mean the
+   same thing.
+
+   If a later recovery_parameters_set event contains
+   congestion_controller_parameters, its value replaces the earlier one.
+   The field therefore lists every parameter of the congestion
+   controller that is in effect.
 
 7.2.  recovery_metrics_updated
 
@@ -2673,7 +2694,9 @@ Table of Contents
 
    Reference:  This document
 
-12.  Normative References
+12.  References
+
+12.1.  Normative References
 
    [CDDL]     Birkholz, H., Vigano, C., and C. Bormann, "Concise Data
               Definition Language (CDDL): A Notational Convention to
@@ -2739,6 +2762,13 @@ Table of Contents
    [RFC9868]  Touch, J. and C. Heard, Ed., "Transport Options for UDP",
               RFC 9868, DOI 10.17487/RFC9868, October 2025,
               <https://www.rfc-editor.org/rfc/rfc9868>.
+
+12.2.  Informative References
+
+   [CUBIC]    Xu, L., Ha, S., Rhee, I., Goel, V., and L. Eggert, Ed.,
+              "CUBIC for Fast and Long-Distance Networks", RFC 9438,
+              DOI 10.17487/RFC9438, August 2023,
+              <https://www.rfc-editor.org/rfc/rfc9438>.
 
 Acknowledgements
 
