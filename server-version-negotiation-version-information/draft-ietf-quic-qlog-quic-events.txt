@@ -5,12 +5,12 @@
 QUIC                                                             R. Marx
 Internet-Draft                                                    Akamai
 Intended status: Standards Track                            L. Niccolini
-Expires: 7 June 2027                                                Meta
+Expires: 17 June 2027                                               Meta
                                                               M. Seemann
                                                                         
                                                           L. Pardue, Ed.
                                                                    Apple
-                                                         4 December 2026
+                                                        14 December 2026
 
 
                     QUIC event definitions for qlog
@@ -46,7 +46,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -770,11 +770,13 @@ Table of Contents
    includes server_versions, and chosen_version holds the version that
    the server uses for the connection.
 
-   A server that does not support the client's version does not log this
+   A server that sends a Version Negotiation packet does not log this
    event.  The packet_sent event (Section 5.4) for its Version
    Negotiation packet can list the server's versions in
-   supported_versions, and an event for the packet that triggered it can
-   record the client's version in header.version.
+   supported_versions.  A packet_received (Section 5.5) or
+   packet_dropped (Section 5.6) event for the packet that triggered it
+   can record the client's version in header.version.  The server logs
+   these events before it creates connection state; see Section 1.3.
 
 5.2.  parameters_set
 
